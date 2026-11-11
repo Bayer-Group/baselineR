@@ -1,0 +1,15 @@
+# Mode-specific defaults for DIG skeleton UI.
+# Read at runtime based on APP_MODE (internal | public).
+#
+# Override any value per deployment via environment variables:
+#   DIG_CONTACT, DIG_DOCS, DIG_REPO, DIG_SUPPORT_LABEL, DIG_DISCLAIMER
+#
+# Edit the values below for your app. On the public branch, the internal
+# section can be stripped by CI - public deployments only read the public block.
+
+public:
+  contact: null
+  docs: https://github.com/Bayer-Group/baselineR#readme
+  repo: https://github.com/Bayer-Group/baselineR
+  support_label: null
+  disclaimer: For exploratory research use only

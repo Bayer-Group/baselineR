@@ -1,0 +1,114 @@
+logo:
+  images:
+    medium-blue: logo-blue.svg
+    medium-white: logo-white.svg
+    large: logo.png
+    alt: "Company name with logo"
+  small: medium-blue
+  medium: medium-blue
+  large: large
+
+color:
+  palette:
+    bright-blue: "#00BCFF"  # Corporate Bright Blue
+    bright-green: "#89D329" # Corporate Bright Green
+    bright-purple: "#FF3162" # Corporate Fuchsia
+    core-blue: "#007CBF" # Corporate Blue
+    core-green: "#5EA611" # Corporate Green
+    core-purple: "#D30F4B" # Corporate Raspberry
+    mid-blue: "#00607E" # Corporate Mid Blue
+    mid-green: "#286436" # Corporate Mid Green
+    mid-purple: "#624963" # Corporate Mid Purple
+    dark-blue: "#10384F" # Corporate Dark Blue
+    dark-green: "#004422" # Corporate Dark Green
+    dark-purple: "#443247" # Corporate Dark Purple
+    deep-blue: "#0F172B" # Corporate Deep Blue
+    deep-green: "#001A0D" # Corporate Deep Green
+    deep-purple: "#1D0920" # Corporate Deep Purple
+    charcoal: "#404041"
+    white: "#FFFFFF"
+    black: "#151515"
+    gray: "#C2C2C4"
+    orange: "#EE6331"
+
+  foreground: black
+  background: white
+  primary: core-blue
+  secondary: charcoal
+  tertiary: gray
+  success: bright-green
+  info: "#DDCEFA" # Light purple
+  warning: orange
+  danger: core-purple
+  light: white
+  dark: charcoal
+
+typography:
+  fonts:
+    - family: Noto Sans
+      source: bunny
+      weight: [300, 400, 500, 700]
+      style: [normal, italic]
+
+    - family: Fira Code
+      source: bunny
+      weight: [400, 500, 700]
+      style: normal
+
+  base:
+    family: Noto Sans
+    weight: 400
+    size: 16px
+    line-height: 1.5
+  headings:
+    family: Noto Sans
+    weight: 700
+    style: normal
+    line-height: 1.2
+  monospace:
+    family: Fira Code
+    weight: 400
+    size: 0.9em
+  link:
+    weight: 600
+    color: core-blue
+    decoration: underline
+
+defaults:
+  bootstrap:
+    defaults:
+      link-decoration: underline
+  quarto:
+    format:
+      format-links: false
+      html:
+        title-block-banner: true
+        theme: light
+        highlight-style: github
+        df-print: paged
+        toc-float:
+          collapsed: true
+          smooth_scroll: true
+        toc-location: left
+        page-layout: full
+        embed-resources: true
+      pdf:
+        font: Noto Sans
+        toc: true
+        toc-depth: 4
+      typst:
+        font: Noto Sans
+        toc: true
+        toc-depth: 4
+      docx:
+        #reference-doc: styles-reference.docx
+        toc: false
+        toc-depth: 4
+  shiny:
+    theme:
+      defaults:
+        navbar-bg: core-blue
+      rules:  |
+        .btn-primary {
+          background-color: $brand-core-blue;
+        }

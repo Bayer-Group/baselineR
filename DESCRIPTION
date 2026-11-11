@@ -1,0 +1,71 @@
+Package: baselineR
+Title: Baseline Data Exploration Tools for Clinical Trials
+Version: 0.1.8
+Authors@R: c(
+    person("Ryan", "Harrison", , "harrison.ryan.w@gmail.com", role = c("aut", "cre")),
+    person("Carlos", "Fernandez-Escobar", role = "aut")
+  )
+Description: Provides tools for exploring and summarizing baseline
+    characteristics in clinical trial datasets. The package supports
+    interactive data exploration through a 'shiny' application, enabling
+    users to inspect variable distributions, assess missingness, and
+    generate descriptive summary statistics. Designed to facilitate rapid
+    understanding of baseline populations in analysis-ready datasets.
+License: GPL (>= 3)
+URL: https://github.com/bayer-int/BIC-baselineR
+BugReports: https://github.com/bayer-int/BIC-baselineR/issues
+Imports: 
+    brand.yml,
+    broom,
+    bsicons,
+    bslib,
+    config,
+    correlation,
+    dplyr,
+    effectsize,
+    ggplot2,
+    glue,
+    golem,
+    gt,
+    gtsummary,
+    htmltools,
+    htmlwidgets,
+    IDEAFilter,
+    logger,
+    naniar,
+    pkgload,
+    plotly,
+    purrr,
+    rio,
+    rlang,
+    scales,
+    shiny,
+    shinydataviewer (>= 0.2.0),
+    shinyjs,
+    smd,
+    stringr,
+    tidyr,
+    tidyselect,
+    viridis,
+    visdat,
+    yaml
+Suggests: 
+    arrow,
+    cli,
+    devtools,
+    knitr,
+    lubridate,
+    nanoparquet,
+    pak,
+    rsconnect,
+    spelling,
+    testthat (>= 3.0.0),
+    usethis
+Config/Needs/website: pkgdown, knitr, rmarkdown, rsconnect
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-US
+LazyData: true
+Depends: 
+    R (>= 4.1)
+Config/roxygen2/version: 8.1.1

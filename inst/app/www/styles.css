@@ -1,0 +1,31 @@
+.idea-filter-small h4,
+.idea-filter-small h4 a {
+    font-size: 0.9rem !important;
+}
+
+.idea-filter-small h4 .shiny-text-output,
+.idea-filter-small h4 .shiny-html-output {
+    font-size: 0.9rem !important;
+}
+
+.global-filter-modal .modal-content {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-filter-modal .modal-body {
+    flex: 1 1 auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-filter-panel {
+    flex: 1 1 auto;
+    overflow: visible;
+}
+
+.global-settings-modal .modal-body {
+    min-height: 20vh;
+}

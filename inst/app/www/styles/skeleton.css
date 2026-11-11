@@ -1,0 +1,167 @@
+body {
+  padding-bottom: 5.5rem;
+}
+
+/* Navbar: fixed height and optional banner background (internal mode) */
+.dig-page .navbar {
+  height: 60px;
+  min-height: 60px;
+  padding: 0;
+}
+
+.dig-page-banner .navbar {
+  background-image: url("../assets/internal/app_banner.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.dig-page .navbar .container-fluid {
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.dig-page .navbar-brand {
+  height: 60px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Brand (left): logos + app title */
+.dig-brand {
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 250px;
+}
+
+.dig-brand-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.dig-brand-title {
+  font-size: 1rem;
+  color: white;
+}
+
+/* Tabs: vertically centred, readable on banner */
+.dig-page .navbar-nav {
+  height: 60px;
+}
+
+.dig-page .navbar-nav > li,
+.dig-page .navbar-nav > li > a,
+.dig-page .navbar-nav .nav-link {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.dig-page-banner .navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 600;
+}
+
+.dig-page-banner .navbar-nav .active .nav-link {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Right side: action icons + DIG logo */
+.dig-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding-right: 12px;
+}
+
+.dig-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+}
+
+.dig-navbar-action-link {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  color: white !important;
+}
+
+.dig-navbar-action-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dig-navbar-right-logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Fixed footer */
+.dig-app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.25rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #e5e7eb;
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+
+.dig-footer-left,
+.dig-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dig-footer-app-name {
+  font-weight: 600;
+}
+
+.dig-footer-version {
+  font-size: 0.75em;
+  line-height: 1.2;
+  margin-left: 0.35rem;
+  align-self: center;
+}
+
+.dig-footer-secondary-logo {
+  object-fit: contain;
+}
+
+.dig-footer-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dig-app-footer a {
+  color: #007CBF;
+  text-decoration: none;
+}
+
+.dig-app-footer a:hover {
+  text-decoration: underline;
+}
