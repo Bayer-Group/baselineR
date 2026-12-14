@@ -1,3 +1,20 @@
+# baselineR 0.1.12
+
+* Update GHA workflows
+
+# baselineR 0.1.11
+
+* Update GHA workflows
+
+# baselineR 0.1.10
+
+* Update skeleton to v1.1.0
+
+# baselineR 0.1.9
+
+* Add Jaccard similarity heatmap
+* Update skeleton
+
 # baselineR 0.1.8
 
 * Update Authors

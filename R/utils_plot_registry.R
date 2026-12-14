@@ -47,6 +47,17 @@ get_plot_registry <- function() {
       plot_ui = mod_plot_cat_assoc_ui,
       server = mod_plot_cat_assoc_server
     ),
+    jaccard = list(
+      label = "Jaccard similarity matrix",
+      description = paste(
+        "Jaccard similarity between categorical levels (co-occurrence of",
+        "levels across observational units), with optional hierarchical clustering."
+      ),
+      toolbar_ui = mod_plot_jaccard_toolbar_ui,
+      controls_ui = mod_plot_jaccard_controls_ui,
+      plot_ui = mod_plot_jaccard_ui,
+      server = mod_plot_jaccard_server
+    ),
     mixed_assoc = list(
       label = "Mixed association matrix",
       description = "Eta / eta\u00b2 (correlation ratio) between numeric rows and categorical columns.",

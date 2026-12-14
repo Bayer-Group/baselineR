@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, dev]    
+    branches: [main, dev]
+  workflow_dispatch:
 
 name: format-check.yaml
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   format-check:

@@ -1,5 +1,37 @@
-body {
-  padding-bottom: 5.5rem;
+/* DIG footer reserve — dig-page is usually on <body>, not a descendant.
+   Matches .dig-app-footer block size (0.65rem vertical padding ×2 + 24px row). */
+body.dig-page,
+body:has(.dig-page),
+.dig-page {
+  --dig-footer-reserve: calc(0.65rem * 2 + 1.5rem + 2px);
+}
+
+/* Window-level scroll when applicable (not primary for fill layouts) */
+body.dig-page,
+body:has(.dig-page) {
+  padding-bottom: var(--dig-footer-reserve);
+}
+
+.dig-page {
+  --dig-navbar-action-icon-size: 1.5rem;
+  --dig-navbar-action-gap: 0.35rem;
+}
+
+/* Scrollports only — avoid padding layout wrappers + .main + .tab-content (stacking). */
+.dig-page .tab-content {
+  padding-bottom: var(--dig-footer-reserve);
+}
+
+.dig-page .tab-pane.bslib-gap-spacing {
+  padding-bottom: calc(var(--dig-footer-reserve) * 0.65);
+}
+
+.dig-page .bslib-page-sidebar {
+  padding-bottom: var(--dig-footer-reserve);
+}
+
+.dig-page .bslib-sidebar-layout > .sidebar {
+  padding-bottom: var(--dig-footer-reserve);
 }
 
 /* Navbar: fixed height and optional banner background (internal mode) */
@@ -19,6 +51,7 @@ body {
 .dig-page .navbar .container-fluid {
   height: 60px;
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
 }
 
@@ -28,6 +61,14 @@ body {
   margin: 0;
   display: flex;
   align-items: center;
+}
+
+/* Counteract generic app_ui nav.navbar .navbar-brand padding on dig_page */
+.dig-page nav.navbar .navbar-brand {
+  height: 60px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 /* Brand (left): logos + app title */
@@ -51,11 +92,14 @@ body {
 }
 
 /* Tabs: vertically centred, readable on banner */
-.dig-page .navbar-nav {
+.dig-page .navbar .navbar-nav {
   height: 60px;
+  display: flex;
+  align-items: center;
 }
 
 .dig-page .navbar-nav > li,
+.dig-page .navbar-nav > .nav-item,
 .dig-page .navbar-nav > li > a,
 .dig-page .navbar-nav .nav-link {
   height: 60px;
@@ -74,37 +118,82 @@ body {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Right side: action icons + DIG logo */
+/* Right side: action icons + DIG logo (align via app-level bslib::nav_spacer()) */
 .dig-navbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--dig-navbar-action-gap);
   height: 60px;
   padding-right: 12px;
 }
 
-.dig-navbar-actions {
+.dig-navbar-actions,
+.dig-navbar-app-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--dig-navbar-action-gap);
   height: 60px;
 }
 
-.dig-navbar-action-link {
-  font-size: 1.2rem;
-  display: flex;
+.dig-page .dig-navbar-action-link,
+.dig-page .navbar-nav a.dig-navbar-app-action {
+  text-decoration: none;
+}
+
+.dig-page .dig-navbar-action-link,
+.dig-page .navbar-nav .dig-navbar-app-action {
+  font-size: var(--dig-navbar-action-icon-size);
+  line-height: 1;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 60px;
+  margin: 0;
+  padding: 0;
   color: white !important;
+  border: 0;
+  box-sizing: border-box;
 }
 
-.dig-navbar-action-link:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+.dig-page .navbar-nav .dig-navbar-app-action svg,
+.dig-page .dig-navbar-action-link svg {
+  display: block;
+}
+
+.dig-page .navbar-nav .dig-navbar-app-action .action-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  margin: 0;
+}
+
+.dig-page .navbar-nav > .nav-item:has(.dig-navbar-app-actions),
+.dig-page .navbar-nav > li:has(.dig-navbar-app-actions),
+.dig-page .navbar-nav > .nav-item:has(.dig-navbar-right),
+.dig-page .navbar-nav > li:has(.dig-navbar-right) {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Adjacent app + DIG <li>s: one gap between groups */
+.dig-page .navbar-nav > .nav-item:has(.dig-navbar-app-actions) + .nav-item:has(.dig-navbar-right),
+.dig-page .navbar-nav > li:has(.dig-navbar-app-actions) + li:has(.dig-navbar-right) {
+  margin-left: var(--dig-navbar-action-gap);
+}
+
+.dig-page .dig-navbar-action-link:hover,
+.dig-page .dig-navbar-action-link:focus-visible,
+.dig-page .navbar-nav .dig-navbar-app-action:hover,
+.dig-page .navbar-nav .dig-navbar-app-action:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  box-shadow: none !important;
 }
 
 .dig-navbar-right-logo {
-  height: 46px;
+  height: 45px;
   width: auto;
   object-fit: contain;
 }

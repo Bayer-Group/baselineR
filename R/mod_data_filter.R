@@ -7,27 +7,22 @@
 #' @noRd
 mod_data_filter_nav_ui <- function(id) {
   ns <- NS(id)
-  nav_btn_style <- "font-size: 1.75rem; line-height: 1; padding: 0.25rem 0.5rem;"
-  nav_btn_class <- "nav-link btn btn-link border-0 text-body"
+  nav_btn_class <- "nav-link dig-navbar-app-action"
 
-  shinyjs::hidden(
-    shiny::tags$div(
-      id = ns("controls_wrap"),
-      class = "d-inline-flex align-items-center",
-      shiny::actionButton(
-        ns("open_filter"),
-        label = bsicons::bs_icon("funnel"),
-        class = nav_btn_class,
-        title = "Filter data",
-        style = nav_btn_style
-      ),
-      shiny::actionButton(
-        ns("open_settings"),
-        label = bsicons::bs_icon("gear"),
-        class = nav_btn_class,
-        title = "Settings",
-        style = nav_btn_style
-      )
+  shiny::tags$div(
+    id = ns("controls_wrap"),
+    class = "dig-navbar-app-actions",
+    shiny::actionLink(
+      ns("open_filter"),
+      label = bsicons::bs_icon("funnel"),
+      class = nav_btn_class,
+      title = "Filter data"
+    ),
+    shiny::actionLink(
+      ns("open_settings"),
+      label = bsicons::bs_icon("gear"),
+      class = nav_btn_class,
+      title = "Settings"
     )
   )
 }
@@ -186,13 +181,11 @@ mod_data_filter_server <- function(id, r) {
 
     shiny::observe({
       req(r$data_raw)
-      shinyjs::show("controls_wrap")
       r$data <- filtered_data()
     })
 
     shiny::observe({
       if (is.null(r$data_raw)) {
-        shinyjs::hide("controls_wrap")
         r$data <- NULL
       }
     })

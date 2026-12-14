@@ -30,6 +30,10 @@ dig_navbar_brand <- function(app_name, app_logo = NULL) {
 
 #' Build navbar right-side content (action icons + DIG logo)
 #'
+#' Action links use [bsicons::bs_icon()] and
+#' `--dig-navbar-action-icon-size` (see [dig_page()]'s
+#' `navbar_action_icon_size` and class `dig-navbar-app-action`).
+#'
 #' @param docs Documentation URL or `NULL` to omit.
 #' @param contact Contact mailto URL or `NULL` to omit.
 #' @param repo Repository URL or `NULL` to omit.
@@ -77,7 +81,7 @@ action_link <- function(title, icon_name, href) {
   shiny::tags$a(
     class = "nav-link dig-navbar-action-link",
     title = title,
-    shiny::icon(icon_name),
-    href = href
+    href = href,
+    bsicons::bs_icon(icon_name, title = title, a11y = "sem")
   )
 }

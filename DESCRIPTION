@@ -1,6 +1,6 @@
 Package: baselineR
 Title: Baseline Data Exploration Tools for Clinical Trials
-Version: 0.1.8
+Version: 0.1.12
 Authors@R: c(
     person("Ryan", "Harrison", , "harrison.ryan.w@gmail.com", role = c("aut", "cre")),
     person("Carlos", "Fernandez-Escobar", role = "aut")

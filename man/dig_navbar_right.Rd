@@ -14,5 +14,7 @@ dig_navbar_right(docs = NULL, contact = NULL, repo = NULL)
 \item{repo}{Repository URL or `NULL` to omit.}
 }
 \description{
-Build navbar right-side content (action icons + DIG logo)
+Action links use [bsicons::bs_icon()] and
+`--dig-navbar-action-icon-size` (see [dig_page()]'s
+`navbar_action_icon_size` and class `dig-navbar-app-action`).
 }

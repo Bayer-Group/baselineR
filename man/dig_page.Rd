@@ -14,8 +14,10 @@ dig_page(
   repo = NULL,
   banner = TRUE,
   brand = NULL,
+  theme = NULL,
   version = NULL,
-  include_dig_navbar = TRUE
+  include_dig_navbar = TRUE,
+  navbar_action_icon_size = NULL
 )
 }
 \arguments{
@@ -40,10 +42,18 @@ the app name in the footer when available.}
 
 \item{brand}{Path to `_brand.yml`. Default: `inst/app/www/_brand.yml`.}
 
+\item{theme}{Optional [bslib::bs_theme()] for page content. When `NULL`
+(default), [dig_bs_theme()] is used (`brand` applies only in that case).}
+
 \item{version}{Optional version string for the footer badge beside the app
 name. When `NULL` (default), [dig_app_version()] is used automatically.}
 
 \item{include_dig_navbar}{Append DIG action icons and logo after `...`.}
+
+\item{navbar_action_icon_size}{Optional CSS length (e.g. `"1.75rem"`,
+`"24px"`). Sets `--dig-navbar-action-icon-size` on `.dig-page` for DIG
+action links and elements with class `dig-navbar-app-action`. `NULL` uses
+the skeleton CSS default (`1.5rem`).}
 }
 \description{
 Drop-in replacement for [bslib::page_navbar()] with DIG layout, theme,
@@ -64,7 +74,68 @@ Call from `app_ui()` after `golem_add_external_resources()`. Pass
 full copy-paste example.
 
 DIG action icons (docs, contact, repo) and the DIG logo are appended
-automatically after your navbar content. Set `include_dig_navbar = FALSE`
-to omit them. Put `bslib::nav_spacer()` before any custom `nav_item()`
-controls you want on the right - they will sit just left of the DIG icons.
+automatically after your navbar content (without an extra spacer). Set
+`include_dig_navbar = FALSE` to omit them.
+
+Right alignment uses a single app-level `bslib::nav_spacer()` in `...`:
+put it after your `nav_panel()` tabs and before any right-side
+`nav_item()` controls. Custom items and the DIG block then move together
+to the navbar's right edge. Apps with no custom right controls still
+pass `bslib::nav_spacer()` once before `dig_page()` closes so DIG icons
+align right without CSS pinning on `.dig-navbar-right`.
+
+DIG docs/contact/repo actions use [bsicons::bs_icon()]. For custom right
+`nav_item()` controls after `nav_spacer()`, wrap one or more
+[shiny::actionLink()] calls in `tags$div(class = "dig-navbar-app-actions")`
+with `class = "nav-link dig-navbar-app-action"` (prefer **`actionLink`**
+over `actionButton` + `btn btn-link` for alignment with DIG
+`dig-navbar-action-link`). Use [bsicons::bs_icon()] at default `1em`; icon
+size comes from `--dig-navbar-action-icon-size` (default `1.5rem`); horizontal
+spacing from `--dig-navbar-action-gap` (default `0.35rem`) — tune in app CSS
+on `.dig-page`, not per-control padding. Set **`navbar_action_icon_size`** on
+`dig_page()` to scale DIG and app icons together.
+
+To hide app navbar icon groups until prerequisites are met (e.g. data loaded),
+toggle a **body class** and hide `.dig-navbar-app-actions` in app CSS — avoid
+`shinyjs::hidden()` on navbar `nav_item` inside modules (namespaced ids are
+unreliable there).
+
+Global `nav.navbar .navbar-brand` padding and `height: auto` rules in
+`app_ui.R` fight the DIG 60px bar; scope them away from `.dig-page` or rely on
+skeleton overrides under `.dig-page nav.navbar .navbar-brand`.
+
+Page content theming uses [dig_bs_theme()] from `inst/app/www/_brand.yml`
+by default. Pass `theme` with a [bslib::bs_theme()] object to keep an
+app-specific palette (e.g. after migrating from `page_navbar(theme = ...)`).
+Navbar colours stay on `navbar_options()` / skeleton CSS, not on `theme`.
+}
+
+\section{Fixed footer and scrollable content}{
+
+
+[dig_app_footer()] is **fixed** at the bottom of the viewport; skeleton CSS
+does not put it in the document flow. `skeleton.css` defines
+`--dig-footer-reserve` on `body.dig-page`, `body:has(.dig-page)`, and
+`.dig-page` (bslib puts `dig-page` on `<body>`). Body padding alone is
+insufficient for **fill** layouts: scrolling happens inside `.main`,
+`.sidebar`, and `.tab-content`, which get matching bottom reserve. Do **not**
+duplicate generic footer padding in `app_ui.R`. Override
+`--dig-footer-reserve` on `body.dig-page` or `.dig-page` (use `0` when the
+DIG footer is disabled). Default matches footer block height (~`3rem`), not
+an extra large margin. Reserve applies once per scrollport (e.g.
+`.tab-content`, page sidebar column) — not on every fill wrapper.
+
+Supported layout patterns (same CSS for both):
+\itemize{
+  \item **Tabs with nested sidebars** — `nav_panel(..., page_sidebar(...))`
+    inside `dig_page()` (content in `.tab-content` / nested
+    `.bslib-page-sidebar`).
+  \item **Page-level sidebar** — `dig_page(..., sidebar = sidebar(...), ...)`
+    (`has-page-sidebar`, `.bslib-sidebar-layout` with scroll on `.main` and
+    `.sidebar-content`).
+}
+
+If content is still clipped, use devtools to find which element scrolls
+(`overflow: auto`) and check for app CSS that removes padding or uses
+full-viewport height without accounting for the footer.
 }
